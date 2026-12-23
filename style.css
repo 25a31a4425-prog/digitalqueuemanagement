@@ -1,0 +1,175 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f0f5fb;
+    text-align: center;
+    color: #17365d;
+}
+
+.page {
+    display: none;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.page.active {
+    display: block;
+}
+
+h1 {
+    color: #174b91;
+}
+
+.welcome {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #ccd5e0;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+label {
+    display: block;
+    text-align: left;
+    margin: 18px 0 8px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #b8c8d9;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+.token-box {
+    background: #dff3ff;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 12px;
+    color: #174b91;
+}
+
+.token-box h1 {
+    font-size: 48px;
+    color: #e05b37;
+}
+
+button {
+    border: none;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+.proceed, .send {
+    background: #239b56;
+    color: white;
+    width: 100%;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.box {
+    background: white;
+    padding: 20px 10px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #ccd5e0;
+}
+
+.box h2 {
+    color: #1684bc;
+}
+
+.table-container {
+    overflow-x: auto;
+    background: white;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #d5e0ea;
+    padding: 15px;
+}
+
+th {
+    background: #174b91;
+    color: white;
+}
+
+.serving {
+    background: #15345c;
+    color: white;
+    padding: 35px;
+    border-radius: 15px;
+    margin: 30px auto;
+}
+
+.serving h1 {
+    font-size: 65px;
+    color: #65e59a;
+}
+
+.serving h2 {
+    color: white;
+}
+
+.upnext {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.next-customer {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    font-size: 18px;
+}
+
+.message {
+    background: #dcf8e5;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+    text-align: left;
+    color: #174b91;
+}
+
+.message h4 {
+    text-align: right;
+}
+
+@media (max-width: 700px) {
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    body {
+        padding: 12px;
+    }
+
+    .serving h1 {
+        font-size: 45px;
+    }
+}

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Palace – Customer Login &amp; Digital Queue</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header" id="siteHeader">
+    <div class="nav-container">
+        <a href="#login" class="brand" id="brandLink">
+            <span class="brand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 18h18"></path>
+                    <path d="M5 18l1-9 6 4 6-4 1 9"></path>
+                    <circle cx="12" cy="5" r="1.5"></circle>
+                </svg>
+            </span>
+            <span class="brand-text">
+                <strong>ROYAL PALACE</strong>
+                <small>Digital Queue System</small>
+            </span>
+        </a>
+        <nav class="nav-links" id="mainNav" aria-label="Primary Navigation" style="display:none;">
+            <a href="#get-token" class="nav-link" data-nav="page1"><span class="nav-num">1</span> Get Token</a>
+            <a href="#admin" class="nav-link" data-nav="page2"><span class="nav-num">2</span> Admin Dashboard</a>
+            <a href="#display" class="nav-link" data-nav="page3"><span class="nav-num">3</span> Display Board</a>
+            <a href="#whatsapp" class="nav-link" data-nav="page4"><span class="nav-num">4</span> WhatsApp Alert</a>
+            <button type="button" class="nav-link nav-logout" id="logoutBtn">Logout</button>
+        </nav>
+    </div>
+</header>
+
+<main class="main-wrapper">
+    <!-- LOGIN PAGE (SHOWN FIRST) -->
+    <section id="loginPage" class="spa-page active fade-in">
+        <div class="page-top-heading">
+            <span class="pill-badge">Welcome</span>
+            <h1>ROYAL PALACE</h1>
+        </div>
+        <div class="card login-card">
+            <div class="login-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+            <h1>Customer Login</h1>
+            <p class="welcome-subtitle">Sign in to access your token &amp; Royal Palace dashboards</p>
+
+            <form id="customerLoginForm" class="queue-form" novalidate>
+                <div class="form-group">
+                    <label for="loginName">Please Enter Your Name</label>
+                    <input type="text" id="loginName" placeholder="Enter your full name" maxlength="100" required autocomplete="name">
+                    <small class="field-error" id="loginNameError"></small>
+                </div>
+                <div class="form-group">
+                    <label for="loginMobile">Mobile Number (with country code)</label>
+                    <input type="tel" id="loginMobile" value="+91" placeholder="+919876543210" required autocomplete="tel">
+                    <small class="field-hint">Example: +919876543210</small>
+                    <small class="field-error" id="loginMobileError"></small>
+                </div>
+                <button type="submit" class="btn btn-green btn-block btn-lg">
+                    LOGIN &amp; CONTINUE
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- PAGE 1: Customer - Get Token -->
+    <section id="page1" class="spa-page fade-in">
+        <div class="page-top-heading">
+            <span class="pill-badge">Page 1 of 4</span>
+            <h1>Customer – Get Token</h1>
+        </div>
+        <div class="card token-card">
+            <h2 class="welcome-title">WELCOME TO ROYAL PALACE</h2>
+            <p class="welcome-subtitle" id="welcomeUserText">Fast, contactless hospitality queue service</p>
+            <form id="spaTokenForm" class="queue-form" novalidate>
+                <div class="form-group">
+                    <label for="customerName">Please Enter Your Name</label>
+                    <input type="text" id="customerName" placeholder="Enter your full name" maxlength="100" required>
+                    <small class="field-error" id="spaNameError"></small>
+                </div>
+                <div class="form-group">
+                    <label for="serviceSelect">Select Service</label>
+                    <select id="serviceSelect">
+                        <option value="Restaurant">Restaurant</option>
+                        <option value="Room Service">Room Service</option>
+                        <option value="Banquet Hall">Banquet Hall</option>
+                        <option value="Reception Check-In">Reception Check-In</option>
+                        <option value="Spa & Wellness">Spa & Wellness</option>
+                        <option value="Valet & Concierge">Valet & Concierge</option>
+                    </select>
+                </div>
+                <div class="token-preview-box">
+                    <p class="token-label">Your Token: <strong id="previewTokenInline">A012</strong></p>
+                    <div class="token-big-number" id="tokenNumber">A012</div>
+                    <p class="token-thanks">Thank You!</p>
+                    <p class="token-wait">Please wait. We will serve you shortly.</p>
+                </div>
+                <button type="submit" class="btn btn-green btn-block btn-lg">
+                    PROCEED
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- PAGE 2: Admin Dashboard -->
+    <section id="page2" class="spa-page fade-in">
+        <div class="page-top-heading">
+            <span class="pill-badge">Page 2 of 4</span>
+            <h1>ADMIN DASHBOARD</h1>
+        </div>
+        <div class="dashboard-grid">
+            <div class="stat-card stat-blue">
+                <div class="stat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </div>
+                <h3>Customer Service</h3>
+                <p class="stat-value" id="adminToken">A012</p>
+                <p class="stat-sub">Current Token: <strong id="adminTokenSub">A012</strong></p>
+                <p class="stat-sub">Customer Name: <strong id="adminName">Likitha</strong></p>
+            </div>
+            <div class="stat-card stat-sky">
+                <div class="stat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <h3>Waiting Customers</h3>
+                <p class="stat-value" id="waitingCount">23</p>
+                <p class="stat-sub">Customers</p>
+            </div>
+            <div class="stat-card stat-teal">
+                <div class="stat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </div>
+                <h3>Total Served</h3>
+                <p class="stat-value" id="servedCount">45</p>
+                <p class="stat-sub">Customers</p>
+            </div>
+            <div class="stat-card stat-green">
+                <div class="stat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                </div>
+                <h3>Call to Next</h3>
+                <p class="stat-sub">Advance queue to the next waiting customer</p>
+                <button type="button" class="btn btn-blue btn-call-next" id="callNextBtn">Call Next Customer</button>
+            </div>
+        </div>
+        <div class="card table-card">
+            <div class="section-bar">
+                <h2>QUEUE OVERVIEW</h2>
+                <span class="live-dot"><i></i> Live Sync</span>
+            </div>
+            <div class="table-responsive">
+                <table class="queue-table">
+                    <thead>
+                        <tr>
+                            <th>Token Number</th>
+                            <th>Customer Name</th>
+                            <th>Timing</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="queueTable"></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="page-actions">
+            <button type="button" class="btn btn-green btn-lg" data-nav="page3">
+                PROCEED
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- PAGE 3: Token Display Board -->
+    <section id="page3" class="spa-page fade-in">
+        <div class="page-top-heading">
+            <span class="pill-badge">Page 3 of 4</span>
+            <h1>ROYAL PALACE</h1>
+        </div>
+        <div class="display-board">
+            <div class="now-serving-panel">
+                <span class="now-serving-label">NOW SERVING</span>
+                <div class="now-token" id="displayToken">A012</div>
+                <div class="now-customer" id="displayName">LIKITHA</div>
+                <div class="now-meta" id="displayMeta">Restaurant &bull; 11:30 AM</div>
+            </div>
+            <aside class="up-next-panel">
+                <h2>UP NEXT</h2>
+                <ol class="up-next-list" id="nextList"></ol>
+            </aside>
+        </div>
+        <div class="page-actions">
+            <button type="button" class="btn btn-green btn-lg" data-nav="page4">
+                NEXT
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- PAGE 4: WhatsApp Alert Message -->
+    <section id="page4" class="spa-page fade-in">
+        <div class="page-top-heading">
+            <span class="pill-badge">Page 4 of 4</span>
+            <h1>CUSTOMER NOTIFICATION</h1>
+        </div>
+        <div class="whatsapp-grid">
+            <div class="card">
+                <h2 class="card-title">Send WhatsApp Alert</h2>
+                <form id="spaWaForm" class="queue-form" novalidate>
+                    <div class="form-group">
+                        <label for="waCustomerSelect">Select Customer Token</label>
+                        <select id="waCustomerSelect"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="waName">Customer Name</label>
+                        <input type="text" id="waName" value="Likitha" placeholder="Enter customer name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="waMobile">Mobile Number (with country code)</label>
+                        <input type="tel" id="waMobile" value="+91" placeholder="+919876543210" required>
+                        <small class="field-hint">Example: +919876543210</small>
+                        <small class="field-error" id="spaMobileError"></small>
+                    </div>
+                    <div class="form-group">
+                        <label>Customer Token Number</label>
+                        <div class="token-display-pill" id="waToken">A012</div>
+                    </div>
+                    <button type="submit" class="btn btn-green btn-block btn-lg">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                        SEND WHATSAPP MESSAGE
+                    </button>
+                </form>
+            </div>
+            <div class="card preview-card">
+                <div class="wa-header">
+                    <span class="wa-avatar">RP</span>
+                    <div>
+                        <strong>Royal Palace Concierge</strong>
+                        <small>WhatsApp Message Preview</small>
+                    </div>
+                </div>
+                <div class="wa-chat-bg">
+                    <div class="wa-bubble">
+                        <pre id="waPreviewText"></pre>
+                        <span class="wa-meta" id="waMetaTime">11:30 AM &#10003;&#10003;</span>
+                    </div>
+                </div>
+                <p class="integration-note">
+                    Uses <strong>WhatsApp Click-to-Chat</strong>. For PHP + MySQL + Session Auth + WhatsApp Business Cloud API, open via XAMPP (<code>index.php</code>).
+                </p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p>&copy; 2026 <strong>Royal Palace</strong> &bull; Smart Hospitality Queue Management System</p>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
